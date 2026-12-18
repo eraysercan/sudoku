@@ -1,0 +1,54 @@
+/* SudoVivo uses only existing palette variables. No board or menu overrides. */
+.sv-brand{
+  direction:ltr;
+  unicode-bidi:isolate;
+  display:flex;
+  align-items:center;
+  gap:.36em;
+  min-width:0;
+  white-space:nowrap;
+  color:var(--ink);
+  font-weight:700;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+}
+.sv-brand .sv-word{letter-spacing:-.04em}
+.sv-brand .sv-accent{color:var(--acc)}
+.sv-brand .sv-label{
+  font-size:.55em;
+  line-height:1.25;
+  padding:.18em .58em;
+  border-radius:999px;
+  background:var(--peer,var(--bg));
+  background:color-mix(in srgb,var(--acc) 13%,var(--card));
+  color:var(--acc);
+  letter-spacing:-.015em;
+}
+#hd .sv-brand{font-size:clamp(1.1rem,8.3vw,2rem)}
+#plus .sv-brand{font-size:clamp(1rem,6vw,1.65rem)}
+@supports(color:color-mix(in srgb,black,white)){
+  .sv-brand .sv-label{color:color-mix(in srgb,var(--acc) 62%,var(--ink))}
+  .sv-brand .sv-accent{color:color-mix(in srgb,var(--acc) 86%,var(--ink))}
+  #plus .sv-brand .sv-accent{color:color-mix(in srgb,var(--acc) 70%,var(--ink))}
+}
+@media(max-width:300px){
+  #hd .sv-brand,#plus .sv-brand{font-size:6.8vw}
+}
+html:root[data-theme=iris]{--bg:#eeeafa;--ink:#312455;--card:#fffaff;--line:#b5a6d4;--acc:#7142bf;--peer:#e4d9ff;--same:#cdb5f9;--err:#bc204a}
+html:root[data-theme=amber]{--bg:#171a22;--ink:#f9edd6;--card:#252933;--line:#686152;--acc:#e5af4f;--peer:#373334;--same:#655034;--err:#ff8484}
+html:root[data-theme=lagoon]{--bg:#dbf1ef;--ink:#073d42;--card:#f8ffff;--line:#82b5b1;--acc:#007573;--peer:#c4e6de;--same:#89d7ca;--err:#b6214a}
+html:root[data-theme=amber] #sh2 button.on,html:root[data-theme=amber] button.p{color:#171a22!important}
+#plus .clubInput{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:100%;padding:10px;margin:8px 0}
+#plus .avatars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#plus .avatars button{font-size:1.45rem}
+#plus button[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:-2px}
+#plus .clubGrid{display:grid;gap:8px}
+#plus .clubGrid button{text-align:start}
+#plus .live{padding:10px;background:var(--peer,var(--bg));border-radius:12px;font-variant-numeric:tabular-nums}
+#plus .duel .chosen{color:var(--card)}
+#plus .duel .chosen.bad{background:var(--err)}
+#plus .duel{touch-action:manipulation}
+#plus button:disabled{opacity:.65;cursor:default}
+#plus .code{font:1rem monospace;letter-spacing:.04em;direction:ltr}
+#ov .record{border:1.5px solid var(--acc);color:var(--acc)}
+html:root[data-theme=aurora]{--bg:#102c36;--ink:#edffff;--line:#4f7981;--acc:#25b49d;--card:#153944;--peer:#214955;--same:#246f6b;--err:#ff9285}
+html:root[data-theme=dusk]{--bg:#f6e6ec;--ink:#402440;--line:#bb9aba;--acc:#934478;--card:#fff8fd;--peer:#edd9ed;--same:#d9b6d9;--err:#bb2734}

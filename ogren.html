@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SudoVivo · Sudoku nasıl oynanır? Örneklerle öğren</title>
+<meta name="description" content="Sudoku nasıl oynanır? Gerçek bir bulmaca üzerinde tek aday ve tarama tekniğini adım adım öğren. Learn how to play Sudoku with step-by-step examples.">
+<link rel="stylesheet" href="font.css">
+<style>
+:root{--bg:#e9eef5;--ink:#1d2a44;--line:#a9b8cf;--acc:#2f5bea;--peer:#d9e3f5;--same:#b9cdfa;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121826;--ink:#e6ecf7;--line:#43506b;--acc:#7da2ff;--peer:#1f2a42;--same:#2f4a86;--card:#1a2236}}
+:root[data-theme="dark"]{--bg:#121826;--ink:#e6ecf7;--line:#43506b;--acc:#7da2ff;--peer:#1f2a42;--same:#2f4a86;--card:#1a2236}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.55}
+.w{max-width:520px;margin:0 auto;padding:14px 16px 32px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:1.8rem;letter-spacing:-.02em;margin:14px 0 6px}h2{font-size:1.2rem;margin:26px 0 4px}p{margin:6px 0}
+a,button{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{width:min(86vw,360px);height:min(86vw,360px);display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--ink);background:var(--card);margin:12px auto}
+.c{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:clamp(14px,5vw,22px);color:var(--acc);font-weight:500}
+.c.g{color:var(--ink);font-weight:700}
+.c:nth-child(3n):not(:nth-child(9n)){border-right:2.5px solid var(--ink)}
+.c:nth-child(n+19):nth-child(-n+27),.c:nth-child(n+46):nth-child(-n+54){border-bottom:2.5px solid var(--ink)}
+.c.pe{background:var(--peer)}.c.sm{background:var(--same)}.c.sl{background:var(--acc);color:#fff}
+.ch{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px 0}.ch button{padding:8px 0;font-weight:700}
+.fb{min-height:1.6em;font-weight:700}
+.go{display:block;margin-top:26px;padding:12px;text-align:center;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.cr{text-align:center;opacity:.7;font-size:.85rem;margin-top:20px}
+</style><link rel="canonical" href="https://eraysercan.github.io/sudoku/ogren.html"><link rel="stylesheet" href="intro.css"><script src="languages.js"></script><link rel="stylesheet" href="deluxe.css"><script src="design.js"></script></head><body><div class="w">
+<div class="row"><a id="bk" href="index.html"></a><button id="lg"></button></div>
+<h1 id="h"></h1><p id="in"></p>
+<h2 id="t1"></h2><p id="e1"></p><div class="b" id="b1"></div><div class="ch" id="ch"></div><p class="fb" id="f1"></p>
+<h2 id="t2"></h2><p id="e2"></p><div class="b" id="b2"></div>
+<a class="go" id="go" href="index.html"></a>
+<p class="cr">© eraysercan</p></div>
+<script>
+const $=i=>document.getElementById(i),P="530070000600195000098000060800060003400803001700020006060000280000419005000080079",A=[..."534678912672195348198342567859761423426853791713924856961537284287419635345286179"].map(Number),g=[...P].map(Number);
+const row=i=>i/9|0,col=i=>i%9,bx=i=>(row(i)/3|0)*3+(col(i)/3|0),N=[...Array(81).keys()];
+const ok=(i,v)=>!N.some(j=>g[j]===v&&(row(j)===row(i)||col(j)===col(i)||bx(j)===bx(i)));
+const cand=i=>[1,2,3,4,5,6,7,8,9].filter(v=>ok(i,v)),pe=i=>N.filter(j=>j!==i&&(row(j)===row(i)||col(j)===col(i)||bx(j)===bx(i))),cells=b=>N.filter(j=>bx(j)===b);
+let L;try{L=JSON.parse(localStorage.getItem("sdk-lang"));const t=JSON.parse(localStorage.getItem("sdk-th"));if(t)document.documentElement.dataset.theme=t}catch(e){}
+L=L||((navigator.language||"tr").startsWith("tr")?"tr":"en");L=L==="tr"?"tr":"en";
+const a=N.find(i=>!g[i]&&cand(i).length===1),seen=[...new Set(pe(a).map(j=>g[j]).filter(Boolean))].sort((x,y)=>x-y);
+let H=null;for(const strict of [1,0])for(let d=1;d<10&&!H;d++)for(let b=0;b<9&&!H;b++){const cs=cells(b);if(cs.some(i=>g[i]===d))continue;const f=cs.filter(i=>!g[i]&&ok(i,d));if(f.length===1&&(!strict||cand(f[0]).length>1))H={d,b,i:f[0]}}
+const h1={},h2={};pe(a).forEach(j=>h1[j]="pe");h1[a]="sl";cells(H.b).forEach(j=>h2[j]="pe");N.forEach(j=>{if(g[j]===H.d)h2[j]="sm"});h2[H.i]="sl";
+const draw=(id,hl,fill)=>{$(id).innerHTML=N.map(i=>'<div class="c'+(hl[i]?" "+hl[i]:"")+(g[i]?" g":"")+'">'+((fill&&fill[i])||g[i]||"")+"</div>").join("")};
+const TX={tr:{bk:"← Oyuna dön",h:"Sudoku nasıl oynanır?",in:"Kural basit: her satırda, her sütunda ve her 3×3 kutuda 1’den 9’a kadar rakamlar birer kez bulunmalı. Aşağıda gerçek bir bulmaca üzerinde iki temel tekniği görebilirsin.",t1:"Örnek 1: Tek aday",t2:"Örnek 2: Tarama (kutuda tek yer)",go:"Oyuna geç ve dene",
+e1:()=>`Mavi hücre ${row(a)+1}. satır, ${col(a)+1}. sütunda. Satırı, sütunu ve kutusu açık mavi gösterildi. Bu bölgelerde şu rakamlar zaten var: ${seen.join(", ")}. Mavi hücreye bunlar yazılamaz ve geriye yalnız bir rakam kalır. Sen bul:`,
+e2:()=>`Şimdi ${H.d} rakamını yerleştirelim. Daha koyu mavi hücreler tahtadaki ${H.d}’ler. Bunlar kendi satır ve sütunlarını kapattığı için, açık mavi ${H.b+1}. kutuda ${H.d} için yalnızca bir boş hücre kalıyor (mavi). O hücreye ${H.d} yazılır. Bu yönteme tarama denir.`,
+ok:"Doğru! Tek aday buydu.",no:v=>`${v} olmaz, çünkü bu rakam hücrenin satırında, sütununda ya da kutusunda zaten var. Tekrar dene.`},
+en:{bk:"← Back to the game",h:"How to play Sudoku",in:"The rule is simple: every row, column and 3×3 box must contain the digits 1 to 9 exactly once. Below you can see two basic techniques on a real puzzle.",t1:"Example 1: Single candidate",t2:"Example 2: Scanning (one place in a box)",go:"Go to the game and try it",
+e1:()=>`The blue cell is in row ${row(a)+1}, column ${col(a)+1}. Its row, column and box are shown in light blue. These digits are already there: ${seen.join(", ")}. None of them can go in the blue cell, so only one digit is left. Find it:`,
+e2:()=>`Now let’s place the digit ${H.d}. The darker blue cells are the ${H.d}s already on the board. They block their rows and columns, so in the light blue box ${H.b+1} there is only one empty cell where ${H.d} can go (blue). That cell must be ${H.d}. This method is called scanning.`,
+ok:"Correct! That was the only candidate.",no:v=>`${v} is not possible, because it is already in the cell’s row, column or box. Try again.`}};
+function R(){const x=TX[L];document.documentElement.lang=L;["bk","h","in","t1","t2","go"].forEach(k=>$(k).textContent=x[k]);$("lg").textContent=L==="tr"?"EN":"TR";$("e1").textContent=x.e1();$("e2").textContent=x.e2();$("f1").textContent="";
+$("ch").innerHTML=[1,2,3,4,5,6,7,8,9].map(v=>"<button>"+v+"</button>").join("");
+$("ch").querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=+b.textContent,t=TX[L];if(v===A[a]){$("f1").textContent=t.ok;draw("b1",h1,{[a]:v})}else $("f1").textContent=t.no(v)});
+draw("b1",h1);draw("b2",h2)}
+$("lg").onclick=()=>{L=L==="tr"?"en":"tr";try{localStorage.setItem("sdk-lang",JSON.stringify(L))}catch(e){}R();window.dispatchEvent(new Event("sdk-lang"))};
+R();
+</script>
+<script src="nav.js"></script></body></html>

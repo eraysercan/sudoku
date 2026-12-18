@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="tr"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SudoVivo · Sudoku çözücü · Sudoku solver</title>
+<meta name="description" content="Sudoku çözücü: bulmacanın rakamlarını gir, çözümü anında gör. Free online Sudoku solver: enter your puzzle and see the solution.">
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="site.css">
+<style>
+.g{display:grid;grid-template-columns:repeat(9,1fr);width:min(94vw,460px);aspect-ratio:1;border:3px solid var(--ink);margin:12px auto;background:var(--card)}
+.g input{width:100%;height:100%;min-width:0;border:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;font:inherit;font-size:clamp(16px,5.5vw,24px);font-weight:700;padding:0;border-radius:0}
+.g input:nth-child(3n):not(:nth-child(9n)){border-right:2.5px solid var(--ink)}
+.g input:nth-child(n+19):nth-child(-n+27),.g input:nth-child(n+46):nth-child(-n+54){border-bottom:2.5px solid var(--ink)}
+.g input.r{color:var(--acc);font-weight:500}.g input.b{background:var(--err);color:#fff}
+.m{min-height:3em;font-weight:700;text-align:center}.bar{justify-content:center}
+</style><link rel="canonical" href="https://eraysercan.github.io/sudoku/cozucu.html"><link rel="stylesheet" href="intro.css"><script src="languages.js"></script><link rel="stylesheet" href="deluxe.css"><script src="design.js"></script></head><body><div class="w">
+<h1><span class="tr">Sudoku çözücü</span><span class="en">Sudoku solver</span></h1>
+<p><span class="tr">Bulmacandaki rakamları gir, boş hücreleri boş bırak ve Çöz’e bas.</span><span class="en">Enter the digits of your puzzle, leave empty cells blank and press Solve.</span></p>
+<div class="g" id="g"></div><p class="m" id="m"></p>
+<div class="bar"><button class="p" id="s"></button><button id="x"></button><button id="e"></button></div>
+</div>
+<script src="lib.js"></script><script src="nav.js"></script>
+<script>
+const $=i=>document.getElementById(i),I=[],EX="530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+for(let i=0;i<81;i++){const e=document.createElement("input");e.inputMode="numeric";e.setAttribute("aria-label",(i/9|0)+1+"-"+(i%9+1));
+e.oninput=()=>{e.value=e.value.replace(/[^1-9]/g,"").slice(-1);e.classList.remove("r");clr();if(e.value&&i<80)I[i+1].focus()};
+e.onkeydown=k=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[k.key];if(d&&I[i+d]){k.preventDefault();I[i+d].focus()}};$("g").appendChild(e);I.push(e)}
+const val=()=>I.map(e=>+e.value||0),msg=s=>$("m").textContent=s;
+function clr(){I.forEach(x=>{x.classList.remove("b");if(x.classList.contains("r")){x.value="";x.classList.remove("r")}});msg("")}
+function bad(g){return g.map((v,i)=>{if(!v)return false;g[i]=0;const c=!ok(g,i,v);g[i]=v;return c})}
+$("s").onclick=()=>{clr();const g=val(),b=bad(g.slice());
+if(b.some(Boolean)){b.forEach((c,i)=>c&&I[i].classList.add("b"));return msg(TT("Aynı satırda, sütunda ya da kutuda tekrar eden rakamlar var (kırmızı hücreler).","Some digits repeat in a row, column or box (red cells)."))}
+const n=count(g.slice(),2);if(!n)return msg(TT("Bu bulmacanın çözümü yok. Girdiğin rakamları kontrol et.","This puzzle has no solution. Check the digits you entered."));
+sol(g.slice()).forEach((v,i)=>{if(!g[i]){I[i].value=v;I[i].classList.add("r")}});
+msg(n===1?TT("Çözüldü! Bu bulmacanın tek çözümü var.","Solved! This puzzle has exactly one solution."):TT("Çözüm bulundu. Bu bulmacanın birden fazla çözümü var, birini gösteriyorum.","Solution found. This puzzle has more than one solution, showing one of them."))};
+$("x").onclick=()=>{I.forEach(e=>{e.value="";e.classList.remove("r","b")});msg("")};
+$("e").onclick=()=>{$("x").click();[...EX].forEach((c,i)=>{if(c!=="0")I[i].value=c})};
+const T=()=>{$("s").textContent=TT("Çöz","Solve");$("x").textContent=TT("Temizle","Clear");$("e").textContent=TT("Örnek yükle","Load example")};T();addEventListener("sdk-lang",T);
+</script></body></html>

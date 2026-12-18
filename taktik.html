@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SudoVivo · Taktik Rehberi · Sudoku Tactics</title>
+<meta name="description" content="İleri seviye Sudoku teknikleri: Hidden Single, Naked Pair, X-Wing interaktif derslerle. Advanced Sudoku techniques with interactive lessons.">
+<link rel="stylesheet" href="font.css">
+<style>
+:root{--bg:#e9eef5;--ink:#1d2a44;--line:#a9b8cf;--acc:#2f5bea;--peer:#d9e3f5;--same:#b9cdfa;--err:#d6403a;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121826;--ink:#e6ecf7;--line:#43506b;--acc:#7da2ff;--peer:#1f2a42;--same:#2f4a86;--err:#ff6b63;--card:#1a2236}}
+:root[data-theme="dark"]{--bg:#121826;--ink:#e6ecf7;--line:#43506b;--acc:#7da2ff;--peer:#1f2a42;--same:#2f4a86;--err:#ff6b63;--card:#1a2236}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.55}
+.w{max-width:520px;margin:0 auto;padding:14px 16px 32px}
+h1{font-size:1.8rem;letter-spacing:-.02em;margin:14px 0 6px}h2{font-size:1.2rem;margin:26px 0 4px}p{margin:6px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.ls{background:var(--card);border-radius:14px;padding:12px 14px;margin:14px 0;border:1.5px solid var(--line)}
+.b{width:min(86vw,360px);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--ink);background:var(--card);margin:12px auto}
+.b.r1{aspect-ratio:9;grid-template-columns:repeat(9,1fr)}
+.c{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:clamp(13px,4.6vw,20px);font-weight:700;position:relative}
+.b:not(.r1) .c:nth-child(3n):not(:nth-child(9n)){border-right:2.5px solid var(--ink)}
+.b:not(.r1) .c:nth-child(n+19):nth-child(-n+27),.b:not(.r1) .c:nth-child(n+46):nth-child(-n+54){border-bottom:2.5px solid var(--ink)}
+.b.r1 .c:nth-child(3n):not(:nth-child(9n)){border-right:2.5px solid var(--ink)}
+.c.pe{background:var(--peer)}.c.sm{background:var(--same)}.c.sl{background:var(--acc);color:#fff}.c.ans{color:var(--acc)}
+.nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:clamp(7px,2vw,10px);font-weight:500;line-height:1}
+.nt i{font-style:normal;display:flex;align-items:center;justify-content:center}
+.nt i.k{color:var(--acc);font-weight:700}.nt i.x{color:var(--err);text-decoration:line-through;font-weight:700}
+.st{min-height:3em;font-weight:500;background:var(--peer);border-radius:10px;padding:8px 10px}
+.bt{display:flex;gap:8px;justify-content:center;margin-top:8px}.bt button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.go{display:block;margin-top:26px;padding:12px;text-align:center;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+</style><link rel="canonical" href="https://eraysercan.github.io/sudoku/taktik.html"><link rel="stylesheet" href="intro.css"><script src="languages.js"></script><link rel="stylesheet" href="deluxe.css"><script src="design.js"></script></head><body><div class="w">
+<h1 id="h"></h1><p id="in"></p>
+<div id="L"></div>
+<a class="go" id="go" href="index.html"></a>
+</div>
+<script>
+(()=>{
+let L;try{L=JSON.parse(localStorage.getItem("sdk-lang"));const t=JSON.parse(localStorage.getItem("sdk-th"));if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}
+L=L||((navigator.language||"tr").startsWith("tr")?"tr":"en");const tr=()=>L==="tr";
+const X=(a,b)=>tr()?a:b;
+// Hidden Single: 5 only fits r2c2 in box 1
+const hsG={5:5,16:5,45:5,64:5,18:3,19:8,3:1,30:7,58:2,80:9};
+const box0=[0,1,2,9,10,11,18,19,20],fives=[5,16,45,64];
+const rc=(r,c)=>r*9+c;
+const lessons=[
+{id:"hs",t:["1. Hidden Single (Gizli Tekli)","1. Hidden Single"],
+d:["Bir satır, sütun veya kutuda belirli bir rakam yalnızca tek bir hücreye gidebiliyorsa, o hücrede başka adaylar olsa bile rakam oraya yazılır. Diğer adayların arasında saklandığı için “gizli” denir.","If a digit can go in only one cell of a row, column or box, it belongs there, even if that cell has other candidates. It hides among them, hence “hidden”."],
+grid:9,
+steps:[
+{tx:["Sol üst kutuya bak. 5 rakamı bu kutuda nereye gidebilir?","Look at the top-left box. Where can the digit 5 go?"],hl:()=>{const h={};box0.forEach(i=>h[i]="pe");return h}},
+{tx:["Tahtadaki 5’ler (koyu): 1. ve 2. satırı, 1. ve 2. sütunu kapatıyor.","The 5s on the board (dark) block rows 1 and 2, and columns 1 and 2."],hl:()=>{const h={};for(let c=0;c<9;c++){h[c]="pe";h[9+c]="pe"}for(let r=0;r<9;r++){h[r*9]="pe";h[r*9+1]="pe"}fives.forEach(i=>h[i]="sm");return h}},
+{tx:["Kutuda 5 için geriye tek hücre kalıyor: 3. satır, 3. sütun. Oraya 5 yazılır!","Only one cell is left for 5 in the box: row 3, column 3. Write 5 there!"],hl:()=>{const h={};box0.forEach(i=>h[i]="pe");fives.forEach(i=>h[i]="sm");h[20]="sl";return h},fill:{20:5}}],
+cells:()=>{const a=[];for(let i=0;i<81;i++)a.push({v:hsG[i]||0});return a}},
+{id:"np",t:["2. Naked Pair (Çıplak İkili)","2. Naked Pair"],
+d:["Aynı satır/sütun/kutudaki iki hücre yalnızca aynı iki adaya sahipse, bu iki rakam o iki hücreye aittir. Bu yüzden aynı birimdeki diğer hücrelerden silinebilirler.","If two cells in the same row/column/box have exactly the same two candidates, those digits belong to those two cells and can be removed from every other cell in that unit."],
+grid:1,
+row:[[1,3,7],[3,7],[2],[3,4,7,8],[3,7],[6],[1,4,8],[9],[1,3,8]],
+steps:[
+{tx:["Bu bir satırın adayları (küçük rakamlar). Dikkatlice bak.","These are the candidates of one row (small digits). Look closely."],hl:()=>({})},
+{tx:["2. ve 5. hücrede yalnızca {3, 7} var: bu bir çıplak ikili!","Cells 2 and 5 contain only {3, 7}: a naked pair!"],hl:()=>({1:"sm",4:"sm"}),k:[1,4]},
+{tx:["3 ve 7 bu iki hücreye ait. Satırın diğer hücrelerinden 3 ve 7 silinir (kırmızı).","3 and 7 belong to these two cells. Remove 3 and 7 from the other cells of the row (red)."],hl:()=>({1:"sm",4:"sm"}),k:[1,4],x:[3,7]}]},
+{id:"xw",t:["3. X-Wing","3. X-Wing"],
+d:["Bir rakam iki farklı satırda yalnızca aynı iki sütunda olabiliyorsa, o rakam bu iki sütundan birinde mutlaka bu satırlarda yer alır. Bu yüzden iki sütunun diğer satırlarından silinir.","If a digit can only go in the same two columns in two different rows, it must occupy those columns in those rows, so it is removed from all other cells of those two columns."],
+grid:9,
+fours:[rc(1,2),rc(1,7),rc(6,2),rc(6,7),rc(0,2),rc(3,7),rc(4,2),rc(8,7),rc(3,4),rc(8,0),rc(4,5)],
+steps:[
+{tx:["Küçük 4’ler, 4 rakamının olabileceği hücreler. 2. ve 7. satıra bak.","Small 4s show where the digit 4 may go. Look at rows 2 and 7."],hl:()=>{const h={};for(let c=0;c<9;c++){h[rc(1,c)]="pe";h[rc(6,c)]="pe"}return h}},
+{tx:["Her iki satırda da 4 yalnızca 3. ve 8. sütunda olabilir. Bu dört köşe bir “X” oluşturur.","In both rows, 4 can only be in columns 3 and 8. These four corners form an “X”."],hl:()=>{const h={};[rc(1,2),rc(1,7),rc(6,2),rc(6,7)].forEach(i=>h[i]="sm");return h},k:[rc(1,2),rc(1,7),rc(6,2),rc(6,7)]},
+{tx:["Bu yüzden 3. ve 8. sütunun diğer hücrelerindeki 4 adayları silinir (kırmızı).","So the 4 candidates in the other cells of columns 3 and 8 are removed (red)."],hl:()=>{const h={};for(let r=0;r<9;r++){h[rc(r,2)]="pe";h[rc(r,7)]="pe"}[rc(1,2),rc(1,7),rc(6,2),rc(6,7)].forEach(i=>h[i]="sm");return h},k:[rc(1,2),rc(1,7),rc(6,2),rc(6,7)],x:[rc(0,2),rc(3,7),rc(4,2),rc(8,7)]}]}
+];
+const st={};
+function cellHTML(content,cls){return '<div class="c'+(cls?" "+cls:"")+'">'+content+"</div>"}
+function render(l){const s=l.steps[st[l.id]],hl=s.hl(),el=document.getElementById("b-"+l.id);let h="";
+if(l.id==="hs")l.cells().forEach((c,i)=>{const f=s.fill&&s.fill[i];h+=cellHTML(f||c.v||"",(hl[i]||"")+(f?" ans":""))});
+else if(l.id==="np")l.row.forEach((ns,i)=>{let n='<div class="nt">';for(let d=1;d<10;d++){const has=ns.includes(d);let k="";if(has&&s.k&&s.k.includes(i))k="k";else if(has&&s.x&&s.x.includes(d)&&!s.k.includes(i))k="x";n+="<i"+(k?' class="'+k+'"':"")+">"+(has?d:"")+"</i>"}h+=cellHTML(n+"</div>",hl[i])});
+else for(let i=0;i<81;i++){const has=l.fours.includes(i);let k="";if(has&&s.k&&s.k.includes(i))k="k";if(has&&s.x&&s.x.includes(i))k="x";h+=cellHTML(has?'<div class="nt">'+"<i></i>".repeat(3)+"<i"+(k?' class="'+k+'"':"")+">4</i>"+"<i></i>".repeat(5)+"</div>":"",hl[i])}
+el.innerHTML=h;document.getElementById("s-"+l.id).textContent=(st[l.id]+1)+"/"+l.steps.length+" · "+X(...s.tx);
+document.getElementById("pv-"+l.id).disabled=st[l.id]===0;document.getElementById("nx-"+l.id).textContent=st[l.id]===l.steps.length-1?X("Baştan","Restart"):X("Sonraki adım →","Next step →");document.getElementById("pv-"+l.id).textContent=X("← Geri","← Back")}
+function R(){document.documentElement.lang=tr()?"tr":"en";document.title=X("Taktik Rehberi · Sudoku","Tactics Guide · Sudoku");
+document.getElementById("h").textContent=X("Taktik Rehberi","Tactics Guide");
+document.getElementById("in").textContent=X("Temel tekniklerin ötesinde, Sudoku ustalarının kullandığı ileri seviye stratejiler. Her derste adımları tek tek ilerlet.","Beyond the basics: advanced strategies used by Sudoku masters. Step through each lesson one move at a time.");
+document.getElementById("go").textContent=X("Oyuna geç ve dene","Go to the game and try it");
+document.getElementById("L").innerHTML=lessons.map(l=>'<section class="ls"><h2>'+X(...l.t)+"</h2><p>"+X(...l.d)+'</p><div class="b'+(l.grid===1?" r1":"")+'" id="b-'+l.id+'"></div><p class="st" id="s-'+l.id+'"></p><div class="bt"><button id="pv-'+l.id+'"></button><button class="p" id="nx-'+l.id+'"></button></div></section>').join("");
+lessons.forEach(l=>{st[l.id]=st[l.id]||0;document.getElementById("nx-"+l.id).onclick=()=>{st[l.id]=(st[l.id]+1)%l.steps.length;render(l)};document.getElementById("pv-"+l.id).onclick=()=>{if(st[l.id]>0){st[l.id]--;render(l)}};render(l)})}
+R();
+window.addEventListener("sdk-lang",()=>{try{L=JSON.parse(localStorage.getItem("sdk-lang"))}catch(e){}R()});
+})();
+</script>
+<script src="nav.js"></script>
+</body></html>

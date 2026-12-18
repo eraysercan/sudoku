@@ -1,0 +1,34 @@
+#plus{padding-bottom:25px;overflow-wrap:anywhere}
+#plus .top,#plus .line{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#plus .top{margin:12px 0}
+#plus h1{margin:0;font-size:1.65rem}
+#plus .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#plus .tiles button{text-align:start;padding:14px;display:grid;gap:4px;font-weight:700}
+#plus small{display:block;opacity:.84;font-size:.86rem;font-weight:500}
+#plus .tiles b{font-size:1.35rem;color:var(--acc)}
+#plus .sheet{background:var(--card);padding:15px;border-radius:14px;margin:12px 0;border:1px solid var(--line)}
+#plus button{font-weight:700}
+#plus .board{display:grid;grid-template-columns:repeat(var(--n),1fr);aspect-ratio:1;direction:ltr;border:3px solid var(--ink);margin:10px 0;background:var(--card)}
+#plus .board button{position:relative;min-width:0;padding:0;border:0.5px solid var(--line);border-radius:0;line-height:1;font-size:calc(min(90vw,480px)/var(--n)*.54);color:var(--acc);font-weight:500}
+#plus .board button.fixed{font-weight:700;color:var(--ink)}
+#plus .board .peer{background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+#plus .board .same{background:color-mix(in srgb,var(--acc) 23%,var(--card))}
+#plus .board .bad{color:var(--err)}
+#plus .board .chosen{background:var(--acc);color:var(--card)}
+#plus .board .chosen.bad{background:var(--err)}
+#plus .board i{position:absolute;inset:1px;pointer-events:none;border:0 dashed currentColor;opacity:.8}
+#plus .board .sum{position:absolute;top:7%;left:10%;font-size:clamp(8px,2.4vw,12px);font-weight:700}
+#plus .killer button{padding-top:8%;font-size:clamp(14px,4.8vw,24px)}
+#plus .pad{display:grid;gap:3px;direction:ltr}
+#plus .pad button{padding:8px 0;color:var(--acc);font-size:1.15rem}
+#plus .line button{flex:1;padding:7px 5px;font-size:.91rem}
+#plus .paused button{visibility:hidden}
+#plus .time{font-variant-numeric:tabular-nums;font-size:1.12rem}
+#plus progress{width:100%;accent-color:var(--acc)}
+#plus .tag{color:var(--acc);font-weight:700}
+#plus .rows{padding:8px 0;border-bottom:1px solid var(--line)}
+#plus .board.zoom{min-width:600px}
+#plus .scroll{overflow:auto}
+#plus .won{border-color:var(--acc)}
+#plus .line{margin:10px 0}
+#plus .tiles button:hover{border-color:var(--acc)}

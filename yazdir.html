@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="tr"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SudoVivo · Yazdırılabilir Sudoku · Printable Sudoku</title>
+<meta name="description" content="Yazdırılabilir Sudoku bulmacaları: kolaydan uzmana, çözümleriyle birlikte. Free printable Sudoku puzzles with solutions.">
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="site.css">
+<style>
+#o{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center;margin-top:10px}
+figure{margin:0;break-inside:avoid}figcaption{font-weight:700;margin-bottom:4px}
+.pz{--w:min(86vw,400px);display:grid;grid-template-columns:repeat(9,1fr);width:var(--w);aspect-ratio:1;border:2.5px solid #000;background:#fff;color:#000;font-size:calc(var(--w)/9*.62)}
+.pz i{font-style:normal;display:flex;align-items:center;justify-content:center;border:1px solid #888;font-weight:700}
+.pz i:nth-child(3n):not(:nth-child(9n)){border-right:2.5px solid #000}
+.pz i:nth-child(n+19):nth-child(-n+27),.pz i:nth-child(n+46):nth-child(-n+54){border-bottom:2.5px solid #000}
+.ans{grid-column:1/-1;break-before:page}.pz.sm{--w:min(60vw,240px)}
+@page{size:A4;margin:1.5cm}
+@media print{body{background:#fff}.w>h1,.w>p,.nop{display:none}#o.n1 .pz{--w:15cm}#o.n2{grid-template-columns:repeat(2,auto)}#o.n2 .pz{--w:8.6cm}#o .pz.sm{--w:5.2cm}.ans{color:#000}figcaption{color:#000}}
+</style><link rel="canonical" href="https://eraysercan.github.io/sudoku/yazdir.html"><link rel="stylesheet" href="intro.css"><script src="languages.js"></script><link rel="stylesheet" href="deluxe.css"><script src="design.js"></script></head><body><div class="w">
+<h1><span class="tr">Yazdırılabilir Sudoku</span><span class="en">Printable Sudoku</span></h1>
+<p><span class="tr">Zorluğu ve bulmaca sayısını seç, Oluştur’a bas, sonra Yazdır’a bas. İstersen PDF olarak da kaydedebilirsin.</span><span class="en">Pick the difficulty and number of puzzles, press Create, then Print. You can also save as PDF.</span></p>
+<div class="bar nop"><select id="d"></select><select id="n"><option>1</option><option selected>2</option><option>4</option><option>6</option></select><label><input type="checkbox" id="a"> <span id="al"></span></label></div>
+<div class="bar nop"><button class="p" id="c"></button><button id="p" disabled></button></div>
+<p class="nop"><a href="plus.html#books">4 günlük PDF · Free sample</a></p><div id="o"></div></div>
+<script src="lib.js"></script><script src="nav.js"></script>
+<script>
+const $=i=>document.getElementById(i),EN={Kolay:"Easy",Orta:"Medium",Zor:"Hard",Uzman:"Expert"},cell=g=>g.map(v=>"<i>"+(v||"")+"</i>").join("");
+function T(){const s=$("d").value||"Orta";$("d").innerHTML=Object.keys(D).map(k=>'<option value="'+k+'"'+(k===s?" selected":"")+">"+TT(k,EN[k])+"</option>").join("");$("al").textContent=TT("Çözümleri de ekle","Include solutions");$("c").textContent=TT("Oluştur","Create");$("p").textContent=TT("Yazdır","Print")}
+T();addEventListener("sdk-lang",T);
+$("c").onclick=()=>{const d=$("d").value,n=+$("n").value;$("c").disabled=true;$("c").textContent=TT("Hazırlanıyor…","Creating…");
+setTimeout(()=>{let h="",s="";for(let k=0;k<n;k++){const r=gen(Date.now()%1e9+k*7919+1e6,d),t=(k+1)+" · "+TT(d,EN[d]);h+="<figure><figcaption>"+t+'</figcaption><div class="pz">'+cell(r.puz)+"</div></figure>";s+="<figure><figcaption>"+t+'</figcaption><div class="pz sm">'+cell(r.sol)+"</div></figure>"}
+$("o").className=n===1?"n1":"n2";$("o").innerHTML=h+($("a").checked?'<h2 class="ans">'+TT("Çözümler","Solutions")+"</h2>"+s:"");$("c").disabled=false;$("p").disabled=false;T()},30)};
+$("p").onclick=()=>window.print();
+</script></body></html>
